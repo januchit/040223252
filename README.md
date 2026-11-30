@@ -43,3 +43,7 @@ pdftoppm -jpeg -jpegopt quality=80 -scale-to-x 560 -scale-to-y -1 -f 1 -l 1 -sin
 - ตั้งค่าตอนเรียน apiUrl วันเปิด-ปิดภาค และวันงดสอนใน `assets/checkin-config.js` (ให้ตรงกับ Apps Script `attendance.gs`)
 - QR แสดงเฉพาะเครื่องที่เปิดด้วยลิงก์ของอาจารย์ (`checkin.html#k=กุญแจ` จาก Apps Script ฟังก์ชัน teacherKey) กุญแจถูกจำไว้ในเบราว์เซอร์เครื่องนั้น
 - QR สร้างในหน้าเว็บด้วย `assets/vendor/qrcode.js` (qrcode-generator, MIT)
+
+## ภาพปกรายบท
+- `covers/slides-XX.jpg` (หน้าสไลด์) และ `covers/docs-XX.jpg` (หน้าเอกสารประกอบการสอน) ขนาด 1280×720
+- โทนน้ำเงิน ดำ เทา ขาว พร้อมวัตถุ 3 มิติตามเนื้อหาบท (เรนเดอร์ด้วย Three.js)

@@ -219,7 +219,7 @@ accepts(<span class="s">"1010"</span>)   <span class="c"># True  (10 = 5·2)</sp
     const total = S.reduce((a, s) => a + s.pages, 0);
     const cards = S.map((s) => `
       <a class="deck" href="#slides/${s.id}">
-        <div class="thumb"><img src="slides/ch${s.id}/thumb.jpg" alt="หน้าปกบทที่ ${parseInt(s.id, 10)}" loading="lazy"></div>
+        <div class="thumb"><img src="covers/slides-${s.id}.jpg" alt="ภาพปกสไลด์บทที่ ${parseInt(s.id, 10)}" loading="lazy"></div>
         <div class="body">
           <div class="ch">บทที่ ${parseInt(s.id, 10)}</div>
           <div class="tt">${s.title}</div>
@@ -344,7 +344,7 @@ accepts(<span class="s">"1010"</span>)   <span class="c"># True  (10 = 5·2)</sp
     const total = LEC.reduce((a, d) => a + d.pages, 0);
     const cards = LEC.map((d) => `
       <a class="doccard" href="#lectures/${d.id}">
-        <div class="dthumb"><img src="lectures/ch${d.id}/thumb.jpg" alt="หน้าแรกของบทที่ ${parseInt(d.id, 10)}" loading="lazy"></div>
+        <div class="dthumb cover"><img src="covers/docs-${d.id}.jpg" alt="ภาพปกเอกสารประกอบการสอนบทที่ ${parseInt(d.id, 10)}" loading="lazy"></div>
         <div class="body">
           <div class="ch">บทที่ ${parseInt(d.id, 10)}</div>
           <div class="tt">${d.title || ""}</div>
