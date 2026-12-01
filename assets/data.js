@@ -113,3 +113,10 @@ window.LECTURES = [
   { id: "05", pages: 11 }, { id: "06", pages: 10 }, { id: "07", pages: 9 }, { id: "08", pages: 13 },
   { id: "09", pages: 12 }, { id: "10", pages: 12 }, { id: "11", pages: 12 }
 ];
+
+// แบบฝึกหัด (เขียนด้วยลายมือ): PDF อยู่ที่ exercises/EXXX.pdf, ภาพปก covers/ex-XX.jpg
+window.EXERCISES = [
+  { id: "01", pages: 4, n: 6 }, { id: "02", pages: 5, n: 7 }, { id: "03", pages: 5, n: 6 }, { id: "04", pages: 4, n: 6 },
+  { id: "05", pages: 4, n: 6 }, { id: "06", pages: 4, n: 6 }, { id: "07", pages: 3, n: 5 }, { id: "08", pages: 3, n: 6 },
+  { id: "09", pages: 4, n: 5 }, { id: "10", pages: 3, n: 5 }, { id: "11", pages: 4, n: 5 }
+];

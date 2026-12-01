@@ -3,6 +3,8 @@
   const LEC = (window.LECTURES || []).map((d) => Object.assign({}, (window.SLIDES || []).find((s) => s.id === d.id) || {}, d));
   const lecById = (id) => LEC.find((d) => d.id === id);
   const lecSrc = (id, p) => `lectures/ch${id}/p-${pad(p)}.jpg`;
+  const EXS = (window.EXERCISES || []).map((d) => Object.assign({}, (window.SLIDES || []).find((s) => s.id === d.id) || {}, d));
+  const exById = (id) => EXS.find((d) => d.id === id);
   const app = document.getElementById("app");
   const pad = (n) => String(n).padStart(2, "0");
   const slideById = (id) => S.find((s) => s.id === id);
@@ -79,11 +81,11 @@ accepts(<span class="s">"1010"</span>)   <span class="c"># True  (10 = 5·2)</sp
           <p>เอกสารประกอบการสอนรายบท พร้อมนิยาม ทฤษฎีบท ตัวอย่าง และแบบฝึกหัด อ่านบนเว็บหรือดาวน์โหลดเป็น PDF</p>
           <span class="go">${LEC.length ? "เปิดดู →" : "เร็ว ๆ นี้"}</span>
         </a>
-        <a class="hcard soon" href="#exercises">
+        <a class="hcard${EXS.length ? "" : " soon"}" href="#exercises">
           <span class="hnum">04</span>
           <h3>แบบฝึกหัด</h3>
-          <p>ฝึกออกแบบ DFA, NFA, นิพจน์สม่ำเสมอ, ไวยากรณ์ และเครื่องจักรทัวริง พร้อมเฉลยแนวคิด</p>
-          <span class="go">เร็ว ๆ นี้</span>
+          <p>แบบฝึกหัดรายบทสำหรับเขียนด้วยลายมือ ฝึกออกแบบ DFA, NFA, นิพจน์สม่ำเสมอ, ไวยากรณ์ PDA และเครื่องจักรทัวริง</p>
+          <span class="go">${EXS.length ? "เปิดดู →" : "เร็ว ๆ นี้"}</span>
         </a>
       </section>`;
 
@@ -116,12 +118,13 @@ accepts(<span class="s">"1010"</span>)   <span class="c"># True  (10 = 5·2)</sp
           : `<span class="chip ch" title="สไลด์บทที่ ${n}: ${s.title}">${icon.slides}บทที่ ${n}</span>`;
       }).join("");
       const docs = w.ch.filter((id) => lecById(id)).map((id) => `<a class="chip" href="#lectures/${id}" title="เอกสารประกอบการสอนบทที่ ${parseInt(id, 10)}">${icon.doc}เอกสาร ${parseInt(id, 10)}</a>`).join("");
+      const exs = w.ch.filter((id) => exById(id)).map((id) => `<a class="chip" href="exercises/EX${id}.pdf" target="_blank" rel="noopener" title="แบบฝึกหัดบทที่ ${parseInt(id, 10)} (PDF)">${icon.pen}แบบฝึกหัด ${parseInt(id, 10)}</a>`).join("");
       const quiz = w.quiz ? `<span class="chip quiz">${icon.flag}${w.quiz}</span>` : "";
       return `
         <div class="wk">
           <div class="no">สัปดาห์<b>${w.w}</b></div>
           <div><div class="t">${w.title}</div><div class="th">${w.th}</div></div>
-          <div class="links">${quiz}<span class="chip clo-chip">CLO ${w.clo}</span>${chips}${docs}</div>
+          <div class="links">${quiz}<span class="chip clo-chip">CLO ${w.clo}</span>${chips}${docs}${exs}</div>
         </div>`;
     }).join("");
 
@@ -438,6 +441,43 @@ accepts(<span class="s">"1010"</span>)   <span class="c"># True  (10 = 5·2)</sp
     if (page > 1) setTimeout(() => go(page, false), 60);
   }
 
+  /* ---------------- แบบฝึกหัด ---------------- */
+  function renderExerciseList() {
+    const cards = EXS.map((d) => `
+      <div class="doccard excard">
+        <a class="dthumb cover" href="exercises/EX${d.id}.pdf" target="_blank" rel="noopener"><img src="covers/ex-${d.id}.jpg" alt="ภาพปกแบบฝึกหัดบทที่ ${parseInt(d.id, 10)}" loading="lazy"></a>
+        <div class="body">
+          <div class="ch">บทที่ ${parseInt(d.id, 10)}</div>
+          <div class="tt">${d.title || ""}</div>
+          <div class="en">${d.en || ""}</div>
+          <div class="foot"><span>${d.weeks || ""}</span><span>${d.n} ข้อ · ${d.pages} หน้า · PDF</span></div>
+          <div class="exbtns">
+            <a class="btn sm" href="exercises/EX${d.id}.pdf" target="_blank" rel="noopener">${icon.doc}เปิดดู</a>
+            <a class="btn primary sm" href="exercises/EX${d.id}.pdf" download="${C.code}_EX${d.id}.pdf">${icon.dl}ดาวน์โหลด</a>
+          </div>
+        </div>
+      </div>`).join("");
+    app.innerHTML = `
+      <div class="page">
+        <section class="hero">
+          <div class="eyebrow"><b>Exercises</b> · ${C.code} · ${C.term}</div>
+          <h1>แบบฝึกหัด</h1>
+          <p class="en">${EXS.length} บท · แบบฝึกหัดสำหรับเขียนด้วยลายมือ ดาวน์โหลด PDF แล้วพิมพ์ลงกระดาษ หรือเขียนบนแท็บเล็ต</p>
+          ${seg()}
+        </section>
+        <div class="exhow">
+          <h3>${icon.pen}วิธีทำและส่งงาน</h3>
+          <ol>
+            <li>ดาวน์โหลดแบบฝึกหัดของบทที่กำหนด เขียนคำตอบ<b>ด้วยลายมือของตนเอง</b> แสดงวิธีทำทุกข้อ (พิมพ์ไม่ได้) จะพิมพ์ลงกระดาษหรือเขียนบนแท็บเล็ตก็ได้</li>
+            <li>สแกนหรือบันทึกเป็น <b>PDF ไฟล์เดียว</b> เรียงหน้าให้ครบ ภาพต้องชัด ตั้งชื่อไฟล์ <code>รหัสนักศึกษา_EXบท.pdf</code> เช่น <code>6601234567890_EX02.pdf</code></li>
+            <li>อัปโหลดไฟล์ไว้ใน Google Drive <b>ของนักศึกษาเอง</b> แล้วตั้งค่าแชร์เป็น <b>"ทุกคนใน มจพ. ที่มีลิงก์" – ผู้มีสิทธิ์อ่าน</b></li>
+            <li>ใน Google Classroom เปิดงานของบทนั้น เลือก <b>เพิ่ม → ลิงก์</b> วางลิงก์ไฟล์ แล้วกด <b>ส่ง</b> · <b>ห้ามแนบไฟล์</b> และห้ามแก้ไขไฟล์หลังกำหนดส่ง</li>
+          </ol>
+        </div>
+        <div class="doc-grid">${cards}</div>
+      </div>`;
+  }
+
   /* ---------------- หน้าที่ยังไม่เปิด ---------------- */
   const SOON = {
     slides: { ic: icon.slides, title: "สไลด์ประกอบการเรียน", en: "Lecture Slides", text: `สไลด์ ${S.length} บท (${S.reduce((a, s) => a + s.pages, 0)} หน้า) จะเปิดให้อ่านบนเว็บและดาวน์โหลดเป็น PDF เร็ว ๆ นี้`, list: true },
@@ -497,6 +537,7 @@ accepts(<span class="s">"1010"</span>)   <span class="c"># True  (10 = 5·2)</sp
       if (d) { renderReader(d.id, +parts[2] || 1); document.title = `เอกสารประกอบการสอนบทที่ ${parseInt(d.id, 10)} ${d.title || ""} · ${C.code}`; }
       else { renderLectureList(); document.title = `เอกสารประกอบการสอน · ${C.code}`; }
     }
+    else if (tab === "exercises" && EXS.length) { renderExerciseList(); document.title = `แบบฝึกหัด · ${C.code}`; }
     else { renderSoon(tab); document.title = `${SOON[tab].title} · ${C.code}`; }
     if (!(tab === "lectures" && parts[2] > 1)) window.scrollTo({ top: 0, behavior: "instant" });
   }
